@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Important pages
+Allow: /quiz/
+Allow: /about
+Allow: /contact
+
+# Block admin areas
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://quiztimeco.com/sitemap.xml
+
+# Crawl delay for politeness
+Crawl-delay: 1

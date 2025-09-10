@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Quiz {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String?
+  coverImage  String?
+  status      String   @default("DRAFT") // DRAFT or PUBLISHED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  questions   Question[]
+  outcomes    Outcome[]
+}
+
+model Question {
+  id      String  @id @default(cuid())
+  quizId  String
+  index   Int
+  text    String
+
+  quiz    Quiz    @relation(fields: [quizId], references: [id])
+  options Option[]
+}
+
+model Option {
+  id         String   @id @default(cuid())
+  questionId String
+  index      Int
+  text       String
+  tag        String?
+  scoreJson  String   @default("{}") // JSON string
+
+  question   Question @relation(fields: [questionId], references: [id])
+}
+
+model Outcome {
+  id        String  @id @default(cuid())
+  quizId    String
+  key       String
+  title     String
+  blurb     String
+  imageUrl  String?  // Image URL for result display
+  recsJson  String?  // JSON string
+
+  quiz      Quiz    @relation(fields: [quizId], references: [id])
+  @@unique([quizId, key])
+}
